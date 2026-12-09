@@ -116,12 +116,45 @@ table.items td.v b{display:inline-block;min-width:1.6em;text-align:center;border
 table.items .ans{color:var(--sub);font-size:.92em}
 @media (max-width:560px){ table.items .ans{display:block} table.items th.ms,table.items td.ms{display:none} }
 .sh-foot{color:var(--sub);font-size:.78em;margin:4px 0 24px}
-.screen.on.anim-f{animation:inF .16s ease-out}
-.screen.on.anim-b{animation:inB .16s ease-out}
+.screen.on.anim-f{animation:inF .1s ease-out}
+.screen.on.anim-b{animation:inB .1s ease-out}
 @keyframes inF{from{opacity:.4;transform:translate3d(28px,0,0)}to{opacity:1;transform:none}}
 @keyframes inB{from{opacity:.4;transform:translate3d(-28px,0,0)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.screen.on.anim-f,.screen.on.anim-b{animation:none}}
 body{overflow-x:hidden}
+/* 108 안내 화면(시안 B 수정판) */
+#instr{line-height:1.6}
+#instr b{color:var(--main-d)}
+.g-lead{font-size:1.06em;margin:0 0 .7em}
+.g-ask{margin:0 0 .45em}
+.g-para{margin:0 0 .45em}
+.g-yn,.g-scale{display:grid;gap:8px;margin:.2em 0 .4em}
+.g-yn div,.g-scale div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;background:#f6f8fc;border-radius:12px;padding:10px 16px}
+.g-yn .g-ans{font-size:1.25em;font-weight:700;color:#14306a;white-space:nowrap}
+.g-scale .g-ans{font-size:1.25em;font-weight:700;color:#14306a;min-width:1.2em;text-align:center}
+.g-scale .gq{display:block;background:none;padding:0 2px;font-weight:700;color:var(--sub)}
+.g-rules{display:grid;gap:10px;margin-top:1em}
+.g-rule{display:flex;gap:12px;align-items:flex-start}
+.g-n{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#e6eefa;color:#1a3c86;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.8em;margin-top:.2em}
+/* 110 진행 표시 → 문항 번호로 이동 */
+.top .posbtn{border:0;background:var(--sel);border-radius:999px;padding:4px 12px;cursor:pointer;font-variant-numeric:tabular-nums}
+.top .posbtn::after{content:' ▾';font-size:.75em}
+.btn.curgo{min-height:44px;padding:0 1em;color:var(--main);border-color:var(--main);font-weight:700;white-space:nowrap}
+.jd-tests{display:grid;gap:6px;margin:6px 0 10px}
+.jd-tests button{display:flex;justify-content:space-between;gap:10px;border:1.5px solid #d3dbe7;background:#fff;border-radius:12px;padding:9px 14px;cursor:pointer;font-size:15px;text-align:left}
+.jd-tests button.on{border-color:#1556a8;background:#e6eefa;font-weight:700;color:#1a3c86}
+.jd-tests button span{color:#5d6878;font-variant-numeric:tabular-nums;font-weight:400}
+.jd-row{display:flex;gap:8px;align-items:center}
+.jd-row input{flex:1;min-height:44px;border:2px solid #d3dbe7;border-radius:12px;padding:0 12px;font-size:16px}
+/* 112 채점 기준 */
+.crit h4{font-size:.95em;color:var(--main-d,#14306a);margin:14px 0 6px}
+.crit table{width:100%;border-collapse:collapse;font-size:.86em}
+.crit th{text-align:left;color:#6a7488;font-weight:500;border-bottom:1px solid #d2dbea;padding:5px 6px;vertical-align:top}
+.crit td{border-bottom:1px solid #eef1f6;padding:6px;vertical-align:top}
+.crit table.kv th{width:9em;white-space:nowrap}
+.crit .cn{color:#6a7488;font-size:.82em;margin:4px 0 0;line-height:1.6}
+.crit ul{margin:4px 0 0 1.2em;font-size:.86em;line-height:1.6}
+.critbtn{background:none;border:0;color:var(--main);cursor:pointer;font-size:.82em;padding:0 2px;white-space:nowrap}
 .plan{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:-.2em 0 1em;font-size:.88em;color:var(--sub);line-height:1.6}
 .plan b{color:var(--main-d)}
 .instr-list{margin:.6em 0 .6em 1.2em;line-height:1.7}
@@ -152,11 +185,12 @@ table.items td.v .rev{color:var(--sub);font-size:.85em;margin-right:3px}
 <style>
 /* ───── 통합 프로그램 화면(G안: 병원 청색, 채도 조금 낮춤, 둥근 카드·알약 버튼) ───── */
 .app-root{--bg:#f4f6fa;--ink:#1a2740;--sub:#6a7488;--faint:#9aa3b4;--line:#d2dbea;--card:#fefefe;--row:#f3f5fa;--chip:#e8edf6;--main:#1a55a0;--main-d:#14306a;
-  --hero:linear-gradient(125deg,#cfdff7 0%,#d6e2f8 35%,#dcdcf6 70%,#ece3f1 100%);--red:#b23c43;--redbg:#fbe3e3;--yel:#85600a;--yelbg:#fcefcf;--bar:#7f9cc8;--bar2:#c3cfe2}
+  --hero:linear-gradient(125deg,#bcd3f7 0%,#c6d4f6 35%,#cfc9f4 70%,#e8d7f0 100%);--red:#b23c43;--redbg:#fbe3e3;--yel:#85600a;--yelbg:#fcefcf;--bar:#7f9cc8;--bar2:#c3cfe2}
 #s-app{background:var(--bg);color:var(--ink);font-size:16px}
 #s-app .hd{display:flex;align-items:center;gap:14px;padding:calc(12px + env(safe-area-inset-top)) clamp(14px,3vw,28px) 10px}
 #s-app .hd .logo{height:28px}
 #s-app .hd .nm{font-weight:900;font-size:1.08em;white-space:nowrap}
+#s-app .hd .hd-home{cursor:pointer}
 .tabs{display:flex;gap:4px;margin-left:10px;flex-wrap:wrap}
 .tabs button{border:0;background:none;padding:7px 16px;border-radius:999px;font-size:.92em;color:var(--sub);cursor:pointer}
 .tabs button.on{background:var(--main);color:#fff;font-weight:700}
@@ -166,13 +200,13 @@ table.items td.v .rev{color:var(--sub);font-size:.85em;margin-right:3px}
 .umenu button:hover{background:var(--row)}
 .view{display:none;padding:0 clamp(14px,3vw,28px) 100px;max-width:1240px;margin:0 auto;width:100%;box-sizing:border-box}
 .view.on{display:block}
-.view.on.anim-f{animation:inF .16s ease-out}.view.on.anim-b{animation:inB .16s ease-out}
+.view.on.anim-f{animation:inF .1s ease-out}.view.on.anim-b{animation:inB .1s ease-out}
 @media (prefers-reduced-motion:reduce){.view.on.anim-f,.view.on.anim-b{animation:none}}
-.hero{border-radius:28px;padding:clamp(18px,3vw,30px) clamp(18px,3vw,36px);background:var(--hero);margin:4px 0 14px}
+.hero{border-radius:28px;padding:clamp(18px,3vw,30px) clamp(18px,3vw,36px);background:var(--hero);margin:4px 0 14px;box-shadow:0 10px 28px rgba(30,60,130,.14),0 2px 6px rgba(30,60,130,.08)}
 .hero .d{font-size:.88em;color:#4b5d82}
 .hero h1{font-size:clamp(1.3em,2.6vw,1.9em);font-weight:900;color:var(--main-d);margin:2px 0 14px;line-height:1.3}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.stats div{background:rgba(255,255,255,.66);border-radius:20px;padding:10px 18px;min-width:150px;flex:1;max-width:230px;cursor:pointer}
+.stats div{background:rgba(255,255,255,.66);border-radius:20px;padding:10px 18px;min-width:150px;flex:1;max-width:230px;cursor:pointer;box-shadow:0 2px 8px rgba(30,60,130,.08)}
 .stats b{display:block;font-size:1.7em;font-weight:900;color:var(--main-d);line-height:1.1}
 .stats span{font-size:.82em;color:#4b5d82}
 .stats div.r b{color:var(--red)}
@@ -185,7 +219,7 @@ table.items td.v .rev{color:var(--sub);font-size:.85em;margin-right:3px}
 .alertb{border-radius:22px;padding:11px 20px;background:var(--redbg);color:var(--red);font-size:.93em;display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .alertb.info{background:#e6eefa;color:var(--main-d)}
 .alertb .pill{margin-left:auto}
-.card{background:var(--card);border-radius:24px;padding:12px clamp(12px,2vw,22px) 14px;box-shadow:0 3px 14px rgba(30,50,100,.06);margin-bottom:14px}
+.card{background:var(--card);border-radius:24px;padding:12px clamp(12px,2vw,22px) 14px;box-shadow:0 10px 28px rgba(30,60,130,.10),0 2px 6px rgba(30,60,130,.06);margin-bottom:14px}
 .card h2{font-size:1.05em;margin:4px 0 10px;color:var(--ink)}
 .fl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 0 10px}
 .chip{border:0;border-radius:999px;padding:6px 14px;font-size:.85em;background:var(--chip);color:var(--sub);white-space:nowrap;cursor:pointer}
@@ -620,7 +654,7 @@ table.tcs td.lo{text-align:right}table.tcs td.hi{text-align:left}table.tcs th.zg
 <!-- 프로그램(의사·직원·임상심리사) -->
 <section class="screen app-root" id="s-app">
   <div class="hd">
-    <img class="logo" data-logo="mark" alt=""><span class="nm">심리검사</span>
+    <img class="logo hd-home" id="hd-logo" data-logo="mark" alt="홈으로" title="홈으로"><span class="nm hd-home" id="hd-nm" title="홈으로">심리검사</span>
     <div class="tabs" id="tabs"></div>
     <button class="upill" id="upill"></button>
   </div>
@@ -699,6 +733,7 @@ table.tcs td.lo{text-align:right}table.tcs td.hi{text-align:left}table.tcs th.zg
   <div class="view" id="v-audit"><div class="card" style="margin-top:6px"><h2>사용 기록 <span class="tn">(최근 300건)</span></h2><div id="aud"></div></div></div>
   <div class="view" id="v-bundles"><div class="card" style="margin-top:6px"><h2>내 검사 묶음</h2><div id="mb"></div><p class="ft">새 묶음은 검사 의뢰 화면에서 검사를 고른 뒤 '지금 선택을 내 묶음으로'.</p></div></div>
   <div class="view" id="v-more"><div class="card" style="margin-top:6px" id="more"></div></div>
+  <div class="view" id="v-criteria"><div class="card" style="margin-top:6px"><h2>검사 기준 <span class="tn">(채점 기준 · 의사용)</span></h2><div class="fl" id="cr-chips"></div><div id="cr-body"></div></div></div>
 
   <nav class="bnav" id="bnav"></nav>
 </section>
@@ -744,7 +779,7 @@ table.tcs td.lo{text-align:right}table.tcs td.hi{text-align:left}table.tcs th.zg
 
 <!-- 안내(검사 시작, 파트가 바뀔 때) -->
 <section class="screen" id="s-intro">
-  <div class="top"><span class="l"><img class="logo" data-logo="mark" alt=""><span class="t" id="intro-q"></span></span><span class="p" id="intro-pos"></span></div>
+  <div class="top"><span class="l"><img class="logo" data-logo="mark" alt=""><span class="t" id="intro-q"></span></span><button type="button" class="p posbtn" id="intro-pos" title="문항 번호로 이동"></button></div>
   <div class="body">
     <h1 id="intro-h">안내</h1>
     <div class="box" id="instr"></div>
@@ -755,7 +790,7 @@ table.tcs td.lo{text-align:right}table.tcs td.hi{text-align:left}table.tcs th.zg
 
 <!-- 문항 -->
 <section class="screen" id="s-item">
-  <div class="top"><span class="l"><img class="logo" data-logo="mark" alt=""><span class="t" id="item-q"></span></span><span class="p" id="pos"></span></div>
+  <div class="top"><span class="l"><img class="logo" data-logo="mark" alt=""><span class="t" id="item-q"></span></span><button type="button" class="p posbtn" id="pos" title="문항 번호로 이동"></button></div>
   <div class="bar"><i id="barfill"></i></div>
   <div class="body">
     <div class="no" id="ino"></div>
@@ -764,7 +799,7 @@ table.tcs td.lo{text-align:right}table.tcs td.hi{text-align:left}table.tcs th.zg
     <div class="stem" id="istem"></div>
     <div class="opts" id="opts"></div>
   </div>
-  <div class="foot"><button class="btn" id="prev">◀ 이전</button><span class="hint">답을 누르면 넘어갑니다</span><span style="width:5.5em"></span></div>
+  <div class="foot"><button class="btn" id="prev">◀ 이전</button><span class="hint" id="ihint">답을 누르면 넘어갑니다</span><span id="cur-sp" style="width:5.5em"></span><button class="btn curgo" id="cur-go" style="display:none">현재 문항으로 ›</button></div>
 </section>
 
 <!-- 끝: 태블릿 -->
@@ -938,7 +973,7 @@ function summarizeMT_(t) {
   function fmtDT(iso) { var d = new Date(iso); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
   function fmtTime(ms) { var d = new Date(ms); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + d.getHours() + '시 ' + pad(d.getMinutes()) + '분'; }
 
-  // ───────── 화면 전환: 0.16초 밀려 들어오기(뒤로 가면 반대 방향) ─────────
+  // ───────── 화면 전환: 0.1초 밀려 들어오기(뒤로 가면 반대 방향, 109) ─────────
   var navBack = false;
   function anim(e) { var dir = navBack ? 'anim-b' : 'anim-f'; navBack = false; e.classList.remove('anim-f', 'anim-b'); void e.offsetWidth; e.classList.add(dir); }
   function show(id) {
@@ -1078,12 +1113,15 @@ function summarizeMT_(t) {
     m.innerHTML = '';
     if (P('order')) m.appendChild(btn('', '내 검사 묶음', function () { m.style.display = 'none'; go('bundles'); }));
     if (P('order')) m.appendChild(btn('', '종이 답안 수기 입력', function () { m.style.display = 'none'; go('paper'); }));
+    if (P('criteria')) m.appendChild(btn('', '검사 기준', function () { m.style.display = 'none'; go('criteria'); }));
     m.appendChild(btn('', '비밀번호 바꾸기', function () { m.style.display = 'none'; pwDialog(false); }));
     m.appendChild(btn('', '로그아웃', function () { m.style.display = 'none'; logout(); }));
     m.style.display = '';
   };
   document.addEventListener('click', function () { $('umenu').style.display = 'none'; });
-  var ORDER = ['home', 'results', 'patient', 'sheet', 'calendar', 'stats', 'order', 'paper', 'accounts', 'audit', 'bundles', 'more'];
+  // 106: 왼쪽 위 로고·'심리검사' 글자 → 홈(직원 화면 #s-app 머리에만 있음. 검사 화면·이 기기 검사 잠금 화면에는 없음)
+  $('hd-logo').onclick = $('hd-nm').onclick = function () { if (!S.user || store('kiosk') || S.user.role === 'device' || !$('s-app').classList.contains('on')) return; $('umenu').style.display = 'none'; go('home'); };
+  var ORDER = ['home', 'results', 'patient', 'sheet', 'calendar', 'stats', 'order', 'paper', 'accounts', 'audit', 'bundles', 'criteria', 'more'];
   var NAV = { popping: false, n: 0 };
   function histPush(v) {   // 화면 이동을 브라우저 기록에 남김(Apps Script는 google.script.history)
     var st = { v: v, pid: v === 'patient' && RS.pt ? RS.pt.patient.id : null, n: ++NAV.n };
@@ -1111,7 +1149,7 @@ function summarizeMT_(t) {
     document.querySelectorAll('#tabs button').forEach(function (b, i) { b.classList.toggle('on', tabsFor()[i] && tabsFor()[i][0] === tv); });
     document.querySelectorAll('#bnav button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === tv); });
     anim($('v-' + v)); window.scrollTo(0, 0);
-    ({ home: loadHome, order: function () { orderForm(opt); }, results: loadResults, patient: function () {}, calendar: loadCalendar, stats: loadStats, paper: loadPaper, accounts: loadAccounts, audit: loadAudit, bundles: loadBundles, more: drawMore, sheet: function () {} })[v]();
+    ({ home: loadHome, order: function () { orderForm(opt); }, results: loadResults, patient: function () {}, calendar: loadCalendar, stats: loadStats, paper: loadPaper, accounts: loadAccounts, audit: loadAudit, bundles: loadBundles, criteria: loadCriteria, more: drawMore, sheet: function () {} })[v]();
   }
 
   // ───────── 홈 ─────────
@@ -1655,7 +1693,7 @@ function summarizeMT_(t) {
     if (t.norm_note) d.appendChild(el('span', 'mark', t.norm_note));
     if (t.other) d.appendChild(el('span', 'mark', t.date.slice(5) + (RS.pt.rounds.some(function (x) { return x.merged.some(function (m) { return m.date === t.date; }); }) ? ' 초진 때 검사' : ' 검사')));
     if (t.input && t.input !== 'online') d.appendChild(el('span', 'mark', inputName(t)));
-    d.appendChild(el('span', 'sp')); d.appendChild(el('span', 'ft', '결과지 ›'));
+    d.appendChild(el('span', 'sp')); if (P('criteria')) d.appendChild(critBtn(t.id)); d.appendChild(el('span', 'ft', '결과지 ›'));
     d.onclick = function () { openTest(t.orderId, t.id, 'patient'); };
     return d;
   }
@@ -1699,6 +1737,7 @@ function summarizeMT_(t) {
     hd.appendChild(el('span', 'tn', [t.validity, t.codetype].filter(Boolean).join(' · ') || [vs('VRIN'), vs('TRIN'), t.omitted != null ? '무응답 ' + t.omitted : null].filter(Boolean).join(' · ')));
     if (t.input !== 'online') hd.appendChild(el('span', 'mark', inputName(t)));
     hd.appendChild(el('span', 'sp'));
+    if (P('criteria')) hd.appendChild(critBtn('MMPI'));
     if (!isPhone()) hd.appendChild(btn('lnk2', '결과지 ›', function () { openStandalone(t.orderId, 'MMPI'); }));
     bx.appendChild(hd);
     var hi = mmpiHigh_(t);
@@ -1762,7 +1801,7 @@ function summarizeMT_(t) {
     if (t.pending) return pendingBox(t);
     var bx = el('div', 'box'), h = el('h3'); h.appendChild(document.createTextNode('TCI')); h.appendChild(el('span', 'tn', t.norm || r.tciNorm || '규준집단 없음'));
     if (t.input !== 'online') h.appendChild(el('span', 'mark', inputName(t)));
-    h.appendChild(el('span', 'sp')); h.appendChild(btn('lnk2', '하위척도 자세히 ›', function () { tciSubDialog(t); }));
+    h.appendChild(el('span', 'sp')); if (P('criteria')) h.appendChild(critBtn('TCI')); h.appendChild(btn('lnk2', '하위척도 자세히 ›', function () { tciSubDialog(t); }));
     if (!isPhone()) h.appendChild(btn('lnk2', '결과지 ›', function () { openStandalone(t.orderId, 'TCI'); }));
     bx.appendChild(h);
     if (isPhone()) {   // 휴대폰: 막대(0~100, 30·70 세로선) + T·백분위
@@ -2013,6 +2052,43 @@ function summarizeMT_(t) {
   function openResult(id) { openTest(id, null, 'home'); }
 
   // 홈: 이름에 마우스를 올리면 메모(29)
+  // ───────── 채점 기준(112, 의사용): 서버가 tests.json·채점 규칙에서 만들어 준 것만 보여 준다(열쇠·변환표 없음) ─────────
+  function critBtn(id) { var b = btn('critbtn', 'ⓘ 채점 기준', function (e) { e.stopPropagation(); critDialog(id); }); b.title = '이 검사의 채점 기준'; return b; }
+  function critView(c) {
+    var box = el('div', 'crit');
+    c.sections.forEach(function (sec) {
+      box.appendChild(el('h4', null, sec.h));
+      if (sec.kv) { var tb = el('table', 'kv'); sec.kv.forEach(function (r) { var tr = el('tr'); tr.appendChild(el('th', null, r[0])); tr.appendChild(el('td', null, r[1])); tb.appendChild(tr); }); box.appendChild(tb); }
+      if (sec.table) {
+        var t2 = el('table'), hr = el('tr'); sec.table.head.forEach(function (h) { hr.appendChild(el('th', null, h)); }); t2.appendChild(hr);
+        sec.table.rows.forEach(function (r) { var tr = el('tr'); r.forEach(function (v) { tr.appendChild(el('td', null, v == null ? '' : String(v))); }); t2.appendChild(tr); });
+        var wrap = el('div'); wrap.style.overflowX = 'auto'; wrap.appendChild(t2); box.appendChild(wrap);
+      }
+      if (sec.list) { var ul = el('ul'); sec.list.forEach(function (x) { ul.appendChild(el('li', null, x)); }); box.appendChild(ul); }
+      if (sec.note) box.appendChild(el('p', 'cn', sec.note));
+    });
+    return box;
+  }
+  function critDialog(id) {
+    api('testCriteria', S.token, id).then(function (r) {
+      var c = r.tests[0], d = dialog(c.short + ' 채점 기준', critView(c), [{ text: '전체 검사 기준', fn: function () { go('criteria'); CR.sel = id; drawCriteria(); } }, { text: '닫기', main: true }]);
+      d.box.classList.add('wide'); d.box.firstChild.appendChild(el('span', 'tn', ' ' + (c.name !== c.short ? c.name : '')));
+    }).catch(function (e) { toast(errMsg(e)); });
+  }
+  var CR = { list: null, sel: 'MMPI' };
+  function loadCriteria() {
+    $('cr-body').textContent = '불러오는 중…';
+    api('testCriteria', S.token).then(function (r) { CR.list = r.tests; drawCriteria(); }).catch(function (e) { $('cr-body').textContent = errMsg(e); });
+  }
+  function drawCriteria() {
+    if (!CR.list) return;
+    var ch = $('cr-chips'); ch.innerHTML = '';
+    if (!CR.list.some(function (c) { return c.id === CR.sel; })) CR.sel = CR.list[0].id;
+    CR.list.forEach(function (c) { ch.appendChild(btn('chip' + (c.id === CR.sel ? ' on' : ''), c.short, function () { CR.sel = c.id; drawCriteria(); })); });
+    var c = CR.list.filter(function (x) { return x.id === CR.sel; })[0], b = $('cr-body'); b.innerHTML = '';
+    b.appendChild(el('p', 'tn', c.name)); b.appendChild(critView(c));
+  }
+
   var memoPop = null;
   function memoHover(elm, r) {
     if (!r.memos || !r.memos.length) return;
@@ -2793,6 +2869,7 @@ function summarizeMT_(t) {
     rs.appendChild(sel); box.appendChild(rs);
     var pb = el('div', 'permbox');
     Object.keys(A.permNames).forEach(function (k) {
+      if (k === 'criteria' && u.role === 'device') return;   // 112: 기기 계정에는 채점 기준을 열 수 없음
       var lb = el('label'), s = el('select');
       var def = !!(A.defaults[u.role] || {})[k], ov = u.overrides[k];
       [['', '역할 기본값 (' + (def ? '허용' : '막음') + ')'], ['1', '허용'], ['0', '막음']].forEach(function (x) { var o = el('option', null, x[1]); o.value = x[0]; if ((ov === undefined ? '' : String(ov)) === x[0]) o.selected = true; s.appendChild(o); });
@@ -2830,7 +2907,7 @@ function summarizeMT_(t) {
     var me = el('div', 'fl'); me.appendChild(el('b', null, S.user.name)); me.appendChild(el('span', 'tn', (S.user.admin ? '관리자 · ' : '') + S.user.roleName)); m.appendChild(me);
     [P('order') ? ['＋ 검사 의뢰', function () { go('order'); }] : null, P('order') ? ['내 검사 묶음', function () { go('bundles'); }] : null,
      P('order') ? ['종이 답안 수기 입력', function () { go('paper'); }] : null, P('runTests') ? ['이 기기에서 검사 시작', startKiosk] : null,
-     S.user.role === 'doctor' ? ['통계', function () { go('stats'); }] : null, P('admin') ? ['계정 관리', function () { go('accounts'); }] : null,
+     S.user.role === 'doctor' ? ['통계', function () { go('stats'); }] : null, P('criteria') ? ['검사 기준', function () { go('criteria'); }] : null, P('admin') ? ['계정 관리', function () { go('accounts'); }] : null,
      P('admin') ? ['사용 기록', function () { go('audit'); }] : null, ['비밀번호 바꾸기', function () { pwDialog(false); }], ['로그아웃', logout]].forEach(function (x) {
       if (!x) return; var b = btn('pill plain', x[0], x[1]); b.style.cssText = 'width:100%;justify-content:flex-start;margin-bottom:8px'; m.appendChild(b);
     });
@@ -2920,7 +2997,7 @@ function summarizeMT_(t) {
     ans = {}; STEPS = [];
     tests.forEach(function (t, ti) {
       ans[t.id] = (prog && prog.ans && prog.ans[t.id]) || {};
-      var secs = t.sections || [{ from: 0, to: 1e9, instruction: t.instruction, list: t.instructionList, after: t.instructionAfter, prompt: null, options: null }];
+      var secs = t.sections || [{ from: 0, to: 1e9, instruction: t.instruction, list: t.instructionList, after: t.instructionAfter, fmt: t.fmt || null, prompt: null, options: null }];
       secs.forEach(function (s, si) {
         var its = t.items.filter(function (it) { return it.n >= s.from && it.n <= s.to; });
         if (!its.length) return;
@@ -2932,20 +3009,41 @@ function summarizeMT_(t) {
     if (prog && prog.ans) { while (k < STEPS.length && (STEPS[k].kind === 'intro' || ans[STEPS[k].t.id][STEPS[k].it.n])) k++; if (k >= STEPS.length) k = STEPS.length - 1; if (k > 0 && STEPS[k - 1].kind === 'intro') k--; }
     syncProgress(true); render(k);
   }
-  function qLabel(ti) {   // 질문지 번호 + 전체 진행률(긴 검사용)
+  function qLabel(ti) {   // 111: '{검사 짧은 이름} · 질문지 i/n · 전체 n%'(짧은 이름은 약자라 검사 내용이 드러나지 않음)
     var tot = 0, dn = 0; S.tests.forEach(function (t) { tot += t.items.length; dn += Object.keys(ans[t.id] || {}).length; });
-    return '질문지 ' + (ti + 1) + ' / ' + S.tests.length + (tot > 150 ? ' · 전체 ' + Math.floor(dn / tot * 100) + '%' : '');
+    return S.tests[ti].short + ' · 질문지 ' + (ti + 1) + '/' + S.tests.length + ' · 전체 ' + Math.floor(dn / tot * 100) + '%';
+  }
+  // 108: 안내 화면(시안 B 수정판) — 머리 문장 → 묻는 줄 → 두 줄 상자(조건 → "답") 또는 선택지 상자 → 번호 규칙. **…**는 굵게
+  function rich(tag, cls, text) {
+    var e = el(tag, cls); String(text || '').split('**').forEach(function (x, i) { if (x) e.appendChild(i % 2 ? el('b', null, x) : document.createTextNode(x)); });
+    return e;
+  }
+  function drawGuide(ib, sec) {
+    var f = sec.fmt || { lead: sec.instruction };
+    ib.appendChild(rich('p', 'g-lead', f.lead || sec.instruction));
+    if (f.ask) ib.appendChild(rich('p', 'g-ask', f.ask));
+    (f.paras || []).forEach(function (x) { ib.appendChild(rich('p', 'g-para', x)); });
+    if (f.yn) { var yn = el('div', 'g-yn'); f.yn.forEach(function (r) { var d = el('div'); d.appendChild(rich('span', null, r.when)); d.appendChild(el('span', 'g-ans', '→ ' + r.ans)); yn.appendChild(d); }); ib.appendChild(yn); }
+    if (f.scale) {
+      var sc = el('div', 'g-scale'); if (f.scalePrompt) sc.appendChild(el('span', 'gq', f.scalePrompt));
+      f.scale.forEach(function (o) { var d = el('div'); d.appendChild(el('span', 'g-ans', String(o.v))); d.appendChild(el('span', null, o.label)); sc.appendChild(d); }); ib.appendChild(sc);
+    }
+    if (sec.list) { var ul = el('ul', 'instr-list'); sec.list.forEach(function (x) { ul.appendChild(el('li', null, x)); }); ib.appendChild(ul); }
+    if (f.rules && f.rules.length) {
+      var rs = el('div', 'g-rules');
+      f.rules.forEach(function (x, i) { var r = el('div', 'g-rule'); r.appendChild(el('span', 'g-n', String(i + 1))); r.appendChild(rich('span', null, x)); rs.appendChild(r); });
+      ib.appendChild(rs);
+    }
+    if (f.after || sec.after) ib.appendChild(rich('div', 'instr-after', f.after || sec.after));
   }
   function render(i) {
     step = i; var st = STEPS[i], t = st.t;
     if (st.kind === 'intro') {
       $('intro-q').textContent = qLabel(st.ti);
-      $('intro-h').textContent = st.ns > 1 ? '안내 (' + (st.si + 1) + ' / ' + st.ns + ')' : '안내';
-      var ib = $('instr'); ib.textContent = st.sec.instruction;
-      if (st.sec.list) { var ul = el('ul', 'instr-list'); st.sec.list.forEach(function (x) { ul.appendChild(el('li', null, x)); }); ib.appendChild(ul); }
-      if (st.sec.after) ib.appendChild(el('div', 'instr-after', st.sec.after));
+      $('intro-h').textContent = t.short + ' 안내' + (st.ns > 1 ? ' (' + (st.si + 1) + ' / ' + st.ns + ')' : '');   // 111: 안내 제목에도 짧은 이름
+      var ib = $('instr'); ib.innerHTML = ''; drawGuide(ib, st.sec);
       $('intro-note').style.display = i === 0 || t.introNote ? '' : 'none';
-      $('intro-note').textContent = (t.introNote ? t.introNote + ' ' : '') + '답을 누르면 다음 문항으로 넘어갑니다. 잘못 누르셨으면 \'이전\'을 눌러 고칠 수 있습니다.';
+      $('intro-note').textContent = t.introNote || '답을 누르면 다음 문항으로 넘어갑니다. 잘못 누르셨으면 \'이전\'을 눌러 고칠 수 있습니다.';
       $('intro-go').textContent = i === 0 ? '시작하기' : '계속';
       $('intro-prev').style.display = i === 0 ? 'none' : '';
       $('intro-pos').textContent = Object.keys(ans[t.id]).length + ' / ' + t.items.length;
@@ -2955,6 +3053,8 @@ function summarizeMT_(t) {
     $('item-q').textContent = qLabel(st.ti);
     $('pos').textContent = (k + 1) + ' / ' + t.items.length;
     $('barfill').style.width = (k / t.items.length * 100) + '%';
+    var fr = frontier(), back2 = fr >= 0 && i < fr;   // 110: 앞 문항에 가 있으면 '현재 문항으로 ›'
+    $('cur-go').style.display = back2 ? '' : 'none'; $('cur-sp').style.display = back2 ? 'none' : ''; $('ihint').style.display = back2 && isNarrow() ? 'none' : '';
     var opts;
     if (it.options) {
       $('ino').textContent = it.n + '번' + (it.title ? ' · ' + it.title : '');
@@ -2984,9 +3084,46 @@ function summarizeMT_(t) {
     ans[t.id][it.n] = { v: v, ms: (p ? p.ms : 0) + ms, changes: (p ? p.changes : 0) + ((p && p.v !== v) ? 1 : 0) };
     syncProgress(false);
     document.querySelectorAll('#opts .o').forEach(function (x) { x.classList.toggle('sel', x === b); });
-    setTimeout(function () { busy = false; step + 1 < STEPS.length ? render(step + 1) : finish(); }, 280);
+    setTimeout(function () { busy = false; step + 1 < STEPS.length ? render(step + 1) : finish(); }, 150);   // 109: 누른 칸 표시를 잠깐 보이고 다음 문항(280 → 150ms)
   }
   $('prev').onclick = $('intro-prev').onclick = function () { if (step > 0) { navBack = true; render(step - 1); } };
+  // ───────── 110: 문항 번호로 이동(진행 표시 누르기) + 현재 문항으로 돌아오기 ─────────
+  // 갈 수 있는 곳: 이미 답한 문항과 '아직 안 답한 첫 문항'(검사 사이 포함). 앞으로 건너뛰어 빈칸이 생기지 않게.
+  function isNarrow() { return window.matchMedia('(max-width:560px)').matches; }
+  function frontier() {   // 아직 안 답한 첫 문항의 STEPS 위치(모두 답했으면 −1)
+    for (var k = 0; k < STEPS.length; k++) { var x = STEPS[k]; if (x.kind === 'item' && !ans[x.t.id][x.it.n]) return k; }
+    return -1;
+  }
+  function canGo(k) { var x = STEPS[k], fr = frontier(); return !!x && x.kind === 'item' && (fr < 0 || k <= fr || !!ans[x.t.id][x.it.n]); }
+  $('cur-go').onclick = function () { if (busy) return; var fr = frontier(); if (fr >= 0 && fr !== step) { navBack = false; render(fr); } };
+  $('pos').onclick = $('intro-pos').onclick = function () { if (!busy && STEPS.length) jumpDialog(); };
+  function jumpDialog() {
+    var cur = STEPS[step], sel = cur.t.id, box = el('div');
+    box.appendChild(el('p', 'tn', '검사를 고르고 문항 번호를 넣으면 그 문항으로 갑니다. 이미 답한 문항과 아직 안 답한 첫 문항까지 갈 수 있습니다.'));
+    var tl = el('div', 'jd-tests'), inp = el('input'), er = el('div', 'err');
+    function drawTests() {
+      tl.innerHTML = '';
+      S.tests.forEach(function (t) {
+        var b = btn(t.id === sel ? 'on' : '', ''); b.appendChild(el('b', null, t.short)); b.appendChild(el('span', null, Object.keys(ans[t.id] || {}).length + ' / ' + t.items.length));
+        b.onclick = function () { sel = t.id; drawTests(); hint(); inp.focus(); }; tl.appendChild(b);
+      });
+    }
+    function testOf(id) { return S.tests.filter(function (t) { return t.id === id; })[0]; }
+    function hint() { var t = testOf(sel), ns = t.items.map(function (x) { return x.n; }); inp.placeholder = t.short + ' 문항 번호 (' + Math.min.apply(null, ns) + '~' + Math.max.apply(null, ns) + ')'; er.textContent = ''; }
+    inp.type = 'number'; inp.inputMode = 'numeric'; inp.min = 1; inp.id = 'jd-n';
+    drawTests(); box.appendChild(tl);
+    var row = el('div', 'jd-row'); row.appendChild(inp); box.appendChild(row); box.appendChild(er); hint();
+    function goNum(close) {
+      var t = testOf(sel), n = Number(String(inp.value).replace(/\D/g, '')), k = -1;
+      STEPS.forEach(function (x, j) { if (k < 0 && x.kind === 'item' && x.t.id === sel && x.it.n === n) k = j; });
+      if (!inp.value || k < 0) { var ns = t.items.map(function (x) { return x.n; }); er.textContent = t.short + '에는 ' + Math.min.apply(null, ns) + '~' + Math.max.apply(null, ns) + '번 문항이 있습니다' + (inp.value && n >= Math.min.apply(null, ns) && n <= Math.max.apply(null, ns) ? '(' + n + '번은 이 검사에서 묻지 않는 문항)' : '') + '.'; return false; }
+      if (!canGo(k)) { var f = STEPS[frontier()]; er.textContent = '아직 답하지 않은 문항으로는 건너뛸 수 없습니다. 지금은 ' + f.t.short + ' ' + f.it.n + '번까지 갈 수 있습니다.'; return false; }
+      close(); navBack = k < step; render(k); return true;
+    }
+    var d = dialog('문항으로 이동', box, [{ text: '취소' }, { text: '이동', main: true, fn: function (close) { goNum(close); return false; } }]);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') goNum(d.close); });
+    setTimeout(function () { inp.focus(); }, 50);
+  }
   $('intro-go').onclick = function () { render(step + 1); };
 
   // 빈 곳을 누르면 자판 내리기
@@ -3073,6 +3210,7 @@ function summarizeMT_(t) {
   function testBox(t, def, opt) {
     opt = opt || {}; var box = el('div', 'sh-test');
     var title = el('div', 'sh-title'); title.appendChild(el('h2', null, t.name));
+    if (opt.crit && P('criteria')) title.appendChild(critBtn(t.id));
     title.appendChild(el('span', 'small', '소요 ' + Math.round(t.duration_ms / 1000 / 60 * 10) / 10 + '분 · ' + t.items.length + '문항'));
     if (t.norm_note) title.appendChild(el('span', 'normtag', t.norm_note));
     box.appendChild(title);
@@ -3137,7 +3275,7 @@ function summarizeMT_(t) {
     return box;
   }
 
-  function drawSheet(res) { drawSheetInto($('sheet'), res, { scores: true, answers: true }); }
+  function drawSheet(res) { drawSheetInto($('sheet'), res, { scores: true, answers: true, crit: true }); }
   function drawSheetInto(sh, res, opt) {
     var rec = res.rec, defs = res.defs; sh.innerHTML = '';
     var head = el('div', 'sh-head');
@@ -3155,6 +3293,7 @@ function summarizeMT_(t) {
   }
   function mtBox(t, opt) {   // MMPI-2·TCI 자세히: 척도 표 + 문항별 응답(번호만, 문항 원문 없음)
     var box = el('div', 'sh-test'), title = el('div', 'sh-title'); title.appendChild(el('h2', null, t.name));
+    if (opt && opt.crit && P('criteria')) title.appendChild(critBtn(t.id));
     title.appendChild(el('span', 'small', inputName(t) + ' · ' + (t.items || []).length + '문항 · 무응답 ' + (t.items || []).filter(function (a) { return a.v == null; }).length + (t.duration_ms ? ' · 소요 ' + Math.round(t.duration_ms / 60e3) + '분' : '')));
     if (t.norm) title.appendChild(el('span', 'normtag', '규준 ' + t.norm));
     box.appendChild(title);
